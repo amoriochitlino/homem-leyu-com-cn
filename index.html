@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乐鱼体育 · 信息索引与资料整理</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #faf8f5;
+            font-family: system-ui, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #2c2c2c;
+            line-height: 1.65;
+            padding: clamp(1rem, 5vw, 3rem) clamp(1rem, 6vw, 4rem);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* hero 区 – 资料摘要头 */
+        .hero {
+            background: #ffffff;
+            padding: 2.5rem 2rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.04);
+            margin-bottom: 3rem;
+            border-left: 6px solid #2f5a8a;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 550;
+            letter-spacing: -0.01em;
+            color: #1d2f4a;
+            margin-bottom: 0.5rem;
+        }
+        .hero .sub {
+            font-size: 1rem;
+            color: #5c6b7e;
+            border-bottom: 1px dashed #d6dce4;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1.8rem;
+        }
+        .hero .sub span {
+            background: #f1f4f8;
+            padding: 0.15rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #2e4b6b;
+        }
+        .hero p {
+            font-size: 1.05rem;
+            color: #3d4a59;
+            max-width: 720px;
+        }
+
+        /* 卡片式信息区块 */
+        .section-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 2rem 2rem 2.2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.01), 0 1px 3px rgba(0,0,0,0.03);
+            transition: box-shadow 0.1s ease;
+        }
+        .section-card:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: #1b2c41;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid #e8e4de;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .section-title i {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #2f5a8a;
+            border-radius: 2px;
+            transform: rotate(45deg);
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem 2rem;
+        }
+        @media (max-width: 700px) {
+            .grid-2col { grid-template-columns: 1fr; gap: 1.2rem; }
+        }
+        .grid-2col .item {
+            background: #f9f7f4;
+            border-radius: 12px;
+            padding: 1.2rem 1.4rem;
+            border-left: 4px solid #beccda;
+        }
+        .item strong {
+            display: block;
+            font-weight: 550;
+            color: #1b2a3c;
+            margin-bottom: 0.3rem;
+        }
+        .item p {
+            font-size: 0.95rem;
+            color: #3f4a57;
+        }
+
+        /* 说明区 / 引用块 */
+        .cite-block {
+            background: #f6f3ef;
+            border-left: 5px solid #7f95b0;
+            padding: 1.5rem 1.8rem;
+            border-radius: 0 12px 12px 0;
+            margin: 0.5rem 0 1.8rem 0;
+        }
+        .cite-block p {
+            font-size: 0.98rem;
+            color: #2f3b4a;
+        }
+        .cite-block .ref {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #657483;
+        }
+
+        /* 提示框 / 摘要框 */
+        .tip-box {
+            background: #f0ede8;
+            border-radius: 14px;
+            padding: 1.6rem 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e3ddd4;
+        }
+        .tip-box h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2b4159;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+        .tip-box ul {
+            list-style: none;
+            padding-left: 0.25rem;
+        }
+        .tip-box li {
+            padding: 0.35rem 0 0.35rem 1.4rem;
+            position: relative;
+            font-size: 0.95rem;
+            color: #3b4a5c;
+        }
+        .tip-box li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #4e6b8a;
+        }
+
+        .faq-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+        .faq-item {
+            background: #ffffff;
+            border: 1px solid #e5dfd7;
+            border-radius: 12px;
+            padding: 0.9rem 1.3rem;
+        }
+        .faq-item q {
+            font-style: normal;
+            font-weight: 500;
+            color: #1d2f44;
+        }
+        .faq-item .ans {
+            display: block;
+            margin-top: 0.45rem;
+            font-size: 0.92rem;
+            color: #4b5a6b;
+            line-height: 1.55;
+        }
+
+        .footer-links {
+            margin-top: 3rem;
+            padding: 1.5rem 0 0.5rem;
+            border-top: 1px solid #ddd8d0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem 2rem;
+        }
+        .footer-links .ref-list a {
+            color: #2b4f73;
+            text-decoration: none;
+            border-bottom: 1px dotted #aebecd;
+            margin-right: 1.2rem;
+            font-size: 0.9rem;
+            transition: border 0.1s;
+        }
+        .footer-links .ref-list a:hover {
+            border-bottom: 1px solid #2b4f73;
+        }
+        .footer-links .footnote {
+            font-size: 0.8rem;
+            color: #7d8a99;
+        }
+
+        a {
+            color: #1d4b77;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+            text-decoration-thickness: from-font;
+        }
+        a:focus-visible {
+            outline: 2px solid #1d4b77;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- hero 区：资料概览 -->
+    <div class="hero">
+        <h1>乐鱼体育 · 信息索引</h1>
+        <div class="sub">
+            <span>资料汇编</span>
+            <span>平台结构整理</span>
+            <span>FAQ 摘要</span>
+        </div>
+        <p>
+            基于公开资料与常规使用流程，对 <a href="https://homem-leyu.com.cn">乐鱼体育</a> 
+            的内容结构、功能模块及常见索引点进行梳理，力求为信息检索与对照提供一份中立、条理化的参考。
+        </p>
+    </div>
+
+    <!-- 优势区：模块化特征 -->
+    <div class="section-card">
+        <div class="section-title"><i></i> 功能区特征 · 索引笔记</div>
+        <div class="grid-2col">
+            <div class="item">
+                <strong>赛事覆盖与分类</strong>
+                <p>主流联赛、杯赛及次级赛事条目清晰，按运动大类、区域、时间轴分层整理，便于定位特定场次。</p>
+            </div>
+            <div class="item">
+                <strong>交互与数据呈现</strong>
+                <p>实时比分、统计面板、赛程表采用卡片式布局，核心字段（时间、队伍、比分）居前，辅助信息折叠。</p>
+            </div>
+            <div class="item">
+                <strong>多端适配结构</strong>
+                <p>布局以内容优先，移动端采用纵向流式，关键操作入口保持视觉权重，减少层级跳转。</p>
+            </div>
+            <div class="item">
+                <strong>信息归档方式</strong>
+                <p>历史赛事、联赛档案、专题页面均保留独立索引路径，支持按赛季/日期/队伍筛选回溯。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 说明区 + 引用块 -->
+    <div class="cite-block">
+        <p>从资料整理角度看，<a href="https://homem-leyu.com.cn">乐鱼体育</a> 的页面结构倾向于将「赛事信息流」与「用户操作区」做明确分离，并采用一致的视觉标签（例如联赛徽标、状态色块）辅助快速识别。以下记录基于常态化页面布局与通用信息层级。</p>
+        <span class="ref">—— 整理自常规界面逻辑 · 仅供参考</span>
+    </div>
+
+    <!-- 提示框：FAQ 摘要前导 -->
+    <div class="tip-box">
+        <h3>⚡ 信息索引要点</h3>
+        <ul>
+            <li>页面标题栏通常包含运动类别 + 当前子模块（如「足球·英超」）</li>
+            <li>筛选栏置于内容区顶部，常用维度：日期、联赛、状态（未开始/进行中/已结束）</li>
+            <li>赛事卡片默认展示主客队、比分、时间；点击可展开详细数据面板</li>
+            <li>「我的关注」「最近浏览」等功能均以侧栏或顶部标签形式存在</li>
+        </ul>
+    </div>
+
+    <!-- FAQ 摘要区 (非完整FAQ，仅摘要条目) -->
+    <div class="section-card" style="padding-bottom: 1.8rem;">
+        <div class="section-title"><i></i> 常见索引问题 · 摘要</div>
+        <div class="faq-summary">
+            <div class="faq-item">
+                <q>赛程数据更新时间？</q>
+                <span class="ans">页面数据随官方信号同步，通常延迟在 30–90 秒内；部分早场或低级别赛事可能存在手动更新周期。</span>
+            </div>
+            <div class="faq-item">
+                <q>如何快速找到特定联赛的历史记录？</q>
+                <span class="ans">在对应运动主分类下，通过「联赛/赛事」标签进入档案页，顶部通常提供赛季下拉菜单与日期选择器。</span>
+            </div>
+            <div class="faq-item">
+                <q>移动端与桌面端信息是否一致？</q>
+                <span class="ans">核心赛事数据与字段完全一致；移动端对部分统计图表采用简化显示，但关键数值均可获取。</span>
+            </div>
+            <div class="faq-item">
+                <q>页面搜索或筛选有无特殊语法？</q>
+                <span class="ans">通常支持关键词模糊匹配（球队、赛事名称），筛选器以勾选与下拉为主，暂未发现需特定命令的搜索方式。</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部链接区 -->
+    <div class="footer-links">
+        <div class="ref-list">
+            <a href="https://homem-leyu.com.cn">乐鱼体育</a>
+            <a href="#" style="pointer-events: none; opacity: 0.6;">资料索引 · 非官方</a>
+        </div>
+        <div class="footnote">
+            本页为信息整理与结构说明 · 2025
+        </div>
+    </div>
+
+</body>
+</html>

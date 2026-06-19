@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amoriochitlino.github.io/homem-leyu-com-cn/sitemap.xml
