@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>优直播 – 开播即达，连接真实场景</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f8f9fb;
+            color: #1e1f24;
+            line-height: 1.6;
+        }
+
+        /* hero 深色大图区 */
+        .hero {
+            background: linear-gradient(145deg, #13161a 0%, #1c2128 100%);
+            padding: 5rem 1.5rem 4rem;
+            text-align: center;
+            color: #eef0f4;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: #f2c94c;
+        }
+
+        .hero p {
+            max-width: 640px;
+            margin: 1rem auto 2.2rem;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-weight: 350;
+        }
+
+        .hero a {
+            display: inline-block;
+            background: #f2c94c;
+            color: #13161a;
+            padding: 0.75rem 2.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .hero a:hover {
+            background: #e6b93c;
+            transform: scale(1.02);
+        }
+
+        /* 通用容器 */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* 优势区 */
+        .advantages {
+            padding: 4rem 0 3rem;
+        }
+
+        .advantages h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 2.2rem;
+            color: #1c2128;
+            letter-spacing: -0.01em;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .advantage-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 1.6rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.04);
+        }
+
+        .advantage-card h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .advantage-card p {
+            font-size: 0.95rem;
+            color: #3f434b;
+        }
+
+        .emoji-badge {
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        /* 说明区 – 从识别用途切入 */
+        .explain {
+            padding: 3rem 0 4rem;
+            background: #ffffff;
+            border-radius: 30px 30px 0 0;
+            margin-top: -0.5rem;
+        }
+
+        .explain-block {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 2.5rem;
+        }
+
+        .explain-text {
+            flex: 2 1 300px;
+        }
+
+        .explain-text h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            color: #13161a;
+        }
+
+        .explain-text p {
+            margin-bottom: 1rem;
+            color: #2d3037;
+        }
+
+        .explain-text a {
+            color: #b0641a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 450;
+        }
+
+        .explain-text a:hover {
+            color: #8a4e12;
+        }
+
+        .explain-highlight {
+            flex: 1 1 220px;
+            background: #f2f4f8;
+            border-radius: 24px;
+            padding: 1.8rem 1.5rem;
+        }
+
+        .explain-highlight p {
+            font-size: 0.95rem;
+            color: #1f242b;
+            margin-bottom: 0.4rem;
+        }
+
+        .explain-highlight .tag {
+            display: inline-block;
+            background: #dce0e6;
+            border-radius: 50px;
+            padding: 0.2rem 0.9rem;
+            font-size: 0.8rem;
+            margin: 0.3rem 0.3rem 0 0;
+        }
+
+        /* FAQ 摘要 */
+        .faq-summary {
+            padding: 3.5rem 0 2.5rem;
+        }
+
+        .faq-summary h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 1.8rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e2e5ea;
+            padding: 1rem 0;
+        }
+
+        .faq-question {
+            font-weight: 500;
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+            color: #1c2128;
+        }
+
+        .faq-answer {
+            font-size: 0.95rem;
+            color: #4a4e57;
+            line-height: 1.5;
+        }
+
+        .faq-answer a {
+            color: #b0641a;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* 底部区域 */
+        .footer {
+            background: #13161a;
+            color: #b5bac4;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #d4a44a;
+            text-decoration: none;
+            font-weight: 400;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            margin-top: 0.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem 2rem;
+        }
+
+        .footer-links span {
+            opacity: 0.7;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+            .explain-block {
+                flex-direction: column;
+                gap: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- hero 深色区 -->
+    <section class="hero">
+        <h1>直播，不止于<span>画面</span></h1>
+        <p>一个安静且直接的工具型直播平台 —— 你只需要关心内容本身，剩下的交给链路。</p>
+        <a href="https://zho-youzhibo.com">优直播</a>
+    </section>
+
+    <!-- 优势区 -->
+    <section class="advantages">
+        <div class="container">
+            <h2>它解决的是什么？</h2>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <h3><span class="emoji-badge">⚡</span> 一秒识别用途</h3>
+                    <p>打开页面，你就能看出这是一个直播平台。没有杂音，没有浮夸动效，直接进入正题。</p>
+                </div>
+                <div class="advantage-card">
+                    <h3><span class="emoji-badge">📦</span> 固定结构，灵活场景</h3>
+                    <p>从个人分享到小型活动，从产品演示到线上沙龙，一套结构覆盖大部分需求。</p>
+                </div>
+                <div class="advantage-card">
+                    <h3><span class="emoji-badge">🔄</span> 低门槛，不低完成度</h3>
+                    <p>不需要复杂的配置，也不需要昂贵的设备。用最轻量的方式完成一次有质量的直播。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 说明区：用户如何快速识别网站用途 -->
+    <section class="explain">
+        <div class="container explain-block">
+            <div class="explain-text">
+                <h2>它是什么，一眼就知道</h2>
+                <p>大多数人第一次打开网站，会先判断“这地方是干嘛的”。 
+                <a href="https://zho-youzhibo.com">优直播</a> 的页面结构从一开始就在传递一个信息：这是一个直播工具，不绕弯子。</p>
+                <p>头部明确展示直播关键词，卡片直接说明能力边界，底部摘要回答常见疑问。整个页面在几分钟之内就能建立认知。</p>
+                <p>没有多余的动画拖慢速度，也没有让人困惑的术语。信息层级清晰，无论你是组织者还是观众，都能快速找到自己的位置。</p>
+            </div>
+            <div class="explain-highlight">
+                <p style="font-weight: 500; margin-bottom: 0.8rem;">🧩 你可能会注意到</p>
+                <p>页面没有任何“注册试看”“免费使用”之类的催促按钮。它选择先让你看懂。</p>
+                <div style="margin-top: 0.8rem;">
+                    <span class="tag">直播</span>
+                    <span class="tag">简洁</span>
+                    <span class="tag">识别快</span>
+                    <span class="tag">实用</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ 摘要 -->
+    <section class="faq-summary">
+        <div class="container">
+            <h2>几个常被问到的问题</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">这个平台面向哪些人？</div>
+                <div class="faq-answer">个人创作者、小型团队、教育工作者、活动组织者。不需要专业背景，打开就能用。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">需要下载软件吗？</div>
+                <div class="faq-answer">不需要。基于浏览器，开播和观看都在网页内完成。你只需要一个稳定的网络环境。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">和大型直播平台有什么不同？</div>
+                <div class="faq-answer">它不追求海量用户和复杂互动，更关注“让直播发生”这个基础需求。你可以把它看作一条干净的直播通道。了解更多可以看看 <a href="https://zho-youzhibo.com">优直播</a> 的页面说明。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">支持移动端吗？</div>
+                <div class="faq-answer">支持。响应式设计覆盖手机和平板，基本操作没有障碍。</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <div>
+            <p>一个用来直接开播的页面 —— <a href="https://zho-youzhibo.com">优直播</a></p>
+            <div class="footer-links">
+                <span>关于</span>
+                <span>使用场景</span>
+                <span>常见问题</span>
+                <span>联系</span>
+            </div>
+            <div style="margin-top: 1.2rem; opacity: 0.55; font-size: 0.8rem;">
+                © 2025 · 优直播 · 保持简单
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
